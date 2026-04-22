@@ -1,0 +1,125 @@
+.import-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 0 0 15.5rem;
+  width: 15.5rem;
+  max-width: 100%;
+}
+
+.import-upload.is-disabled {
+  opacity: 0.5;
+}
+
+.import-upload__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.import-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.import-upload__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.4rem;
+  padding: 0.95rem 1.4rem;
+  border-radius: 0.45rem;
+  background: var(--edag-red);
+  color: var(--edag-white);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.import-upload__button:hover {
+  background: var(--edag-red-hover);
+  transform: translateY(-1px);
+}
+
+.import-upload.is-disabled .import-upload__button {
+  background: var(--edag-lightgray);
+  color: var(--edag-gray);
+  cursor: not-allowed;
+}
+
+.import-upload.is-disabled .import-upload__button:hover {
+  background: var(--edag-lightgray);
+  transform: none;
+}
+
+.import-upload__status {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.import-upload__status-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.import-upload__status-text {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.import-upload__status.is-complete {
+  color: #2f8f4e;
+}
+
+.import-upload__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.95rem;
+  font-size: 1rem;
+}
+
+.import-upload__delete-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0;
+  border-radius: 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--edag-red);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.import-upload__delete-button:hover {
+  color: var(--edag-red-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+@media (max-width: 900px) {
+  .import-upload {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

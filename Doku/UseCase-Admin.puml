@@ -1,0 +1,17 @@
+@startuml CAN-Bus Analyse
+
+actor Admin
+
+rectangle "Admin Seite" {
+
+    (Login)
+    (Benutzerverwaltung)
+    (Rollenverwaltung)
+}
+
+Admin -> (Login)
+(Login) -> (Benutzerverwaltung)
+(Login) -> (Rollenverwaltung)
+
+
+@enduml

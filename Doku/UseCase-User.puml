@@ -1,0 +1,29 @@
+@startuml CAN-Bus Analyse
+
+actor User
+
+rectangle "Importieren Seite" {
+    (Login)
+    (Importieren)
+    (MF4)
+    (CSV)
+    (DBC)
+    (Daten auswählen)
+    (Daten anzeigen)
+}
+
+User -right-> (Login)
+
+(Login) -> (Importieren)
+
+(Importieren) .> (MF4) : <<include>>
+(Importieren) -down-> (CSV) 
+(Importieren) .> (DBC) : <<include>>
+
+(DBC) -> (Daten auswählen)
+(CSV) -> (Daten auswählen)
+(MF4) -> (Daten auswählen)
+
+(Daten auswählen) -> (Daten anzeigen)
+
+@enduml

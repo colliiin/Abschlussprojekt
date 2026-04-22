@@ -1,0 +1,124 @@
+.display-state-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(69, 85, 97, 0.12);
+  background: var(--surface-card-soft);
+}
+
+.display-state-card--loading {
+  align-items: center;
+  justify-content: center;
+  min-height: 52vh;
+  padding: 2rem 2.5rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.display-state-card__loader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 24rem);
+  height: 4.5rem;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.display-state-card__loader-logo {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7.25rem;
+  max-width: none;
+  height: auto;
+  transform: translate(-120%, -50%);
+  opacity: 0;
+  animation: display-state-card-logo-sweep 2.2s ease-in-out infinite;
+}
+
+.display-state-card--info {
+  background: linear-gradient(180deg, var(--edag-white) 0%, var(--surface-card-soft) 100%);
+}
+
+.display-state-card--error {
+  border-color: rgba(215, 25, 70, 0.18);
+  background: rgba(215, 25, 70, 0.06);
+}
+
+.display-state-card h2,
+.display-state-card p {
+  margin: 0;
+}
+
+.display-state-card h2 {
+  color: var(--text-primary);
+  font-size: 1.18rem;
+}
+
+.display-state-card--loading h2 {
+  font-size: 1.4rem;
+}
+
+.display-state-card p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  max-width: 48rem;
+}
+
+.display-state-card--loading p {
+  max-width: 32rem;
+}
+
+.display-state-card__action {
+  align-self: flex-start;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--edag-red);
+  color: var(--edag-white);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.display-state-card__action:hover {
+  background: var(--edag-red-hover);
+  transform: translateY(-1px);
+}
+
+@keyframes display-state-card-logo-sweep {
+  0% {
+    transform: translate(-120%, -50%);
+    opacity: 0;
+  }
+
+  16% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.9;
+  }
+
+  52% {
+    transform: translate(85%, -50%);
+    opacity: 1;
+  }
+
+  74% {
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translate(220%, -50%);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,111 @@
+.parent-sidebar {
+  height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 1rem 0.8rem;
+  margin: 0;
+  background-color: var(--edag-darkgray);
+  color: var(--edag-white);
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+.sidebar h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  line-height: 1.2;
+}
+
+.sidebar-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  background: linear-gradient(
+    180deg,
+    rgba(69, 85, 97, 0) 0%,
+    rgba(69, 85, 97, 0.88) 28%,
+    var(--edag-darkgray) 100%
+  );
+}
+
+.sidebar-logout-button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--edag-white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.sidebar-logout-button:hover {
+  background: var(--edag-red);
+  transform: translateY(-1px);
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.35rem;
+  background-color: var(--edag-red);
+  color: var(--edag-white);
+  transition: background-color 0.18s ease;
+}
+
+.checkbox-item:hover {
+  background-color: var(--edag-red-hover);
+}
+
+.checkbox-item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox-item__label {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.checkbox-item__indicator {
+  min-width: 4.6rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.14);
+  text-align: center;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.checkbox-item.is-completed {
+  background-color: var(--edag-red-hover);
+}
+
+.checkbox-item.is-completed .checkbox-item__indicator {
+  background: var(--edag-white);
+  color: var(--edag-red-strong);
+}
+
+.checkbox-item.is-current:not(.is-completed) {
+  background-color: var(--edag-red-hover);
+}

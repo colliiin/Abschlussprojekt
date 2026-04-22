@@ -1,0 +1,140 @@
+.import-dbc {
+  position: relative;
+  min-width: 14rem;
+}
+
+.import-dbc__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(69, 85, 97, 0.2);
+  border-radius: 0.45rem;
+  background: var(--edag-white);
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.import-dbc__trigger-label {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.import-dbc__trigger.is-open {
+  border-color: rgba(69, 85, 97, 0.38);
+}
+
+.import-dbc__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+}
+
+.import-dbc__chevron-line {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.import-dbc__menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--edag-white);
+  border: 1px solid rgba(69, 85, 97, 0.1);
+  box-shadow: 0 12px 28px rgba(69, 85, 97, 0.12);
+}
+
+.import-dbc__option-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.import-dbc__option,
+.import-dbc__add {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.import-dbc__option:hover,
+.import-dbc__add:hover {
+  background: var(--surface-muted);
+}
+
+.import-dbc__option.is-selected {
+  color: #2f8f4e;
+}
+
+.import-dbc__option span:first-child {
+  min-width: 0.9rem;
+}
+
+.import-dbc__option-label {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.import-dbc__delete-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--edag-red);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: center;
+}
+
+.import-dbc__delete-button:hover {
+  color: var(--edag-red-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.import-dbc__empty {
+  margin: 0;
+  padding: 0.7rem 0.75rem;
+  color: var(--text-tertiary);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .import-dbc {
+    width: 100%;
+  }
+}

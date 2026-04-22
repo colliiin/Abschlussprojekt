@@ -1,0 +1,542 @@
+:root {
+  --canlytics-bg: #edf1f4;
+  --canlytics-panel: #ffffff;
+  --canlytics-panel-soft: #f8fafc;
+  --canlytics-surface: #455561;
+  --canlytics-surface-strong: #34414a;
+  --canlytics-accent: #d71946;
+  --canlytics-accent-hover: #be1640;
+  --canlytics-text: #17212b;
+  --canlytics-text-soft: #617080;
+  --canlytics-border: rgba(69, 85, 97, 0.12);
+  --canlytics-border-strong: rgba(69, 85, 97, 0.22);
+  --canlytics-shadow: 0 30px 70px rgba(52, 65, 74, 0.16);
+  --canlytics-radius-shell: 30px;
+  --canlytics-radius-panel: 24px;
+  --canlytics-radius-field: 14px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(215, 25, 70, 0.09), transparent 24rem),
+    radial-gradient(circle at bottom right, rgba(69, 85, 97, 0.12), transparent 28rem),
+    linear-gradient(135deg, #f6f8fa 0%, var(--canlytics-bg) 55%, #e7edf2 100%);
+  color: var(--canlytics-text);
+}
+
+.login-pf,
+.login-pf body {
+  background: transparent;
+}
+
+#kc-header,
+#kc-header-wrapper,
+.login-pf-header,
+#kc-page-title {
+  display: none;
+}
+
+.login-pf-page {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+#kc-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 4rem);
+}
+
+#kc-content-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.94fr) minmax(380px, 0.86fr);
+  width: min(100%, 1180px);
+  min-height: 760px;
+  padding: 1.2rem;
+  gap: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--canlytics-radius-shell);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--canlytics-shadow);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+#kc-content-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+
+#kc-content-wrapper::before {
+  content: "CANlytics\A Datenanalyse-Plattform";
+  white-space: pre-line;
+  display: flex;
+  align-items: flex-start;
+  padding: 14.6rem 2.6rem 2.6rem;
+  border-radius: var(--canlytics-radius-panel);
+  background:
+    url("../img/edag-logo-white.png") center 2.7rem / 11.25rem auto no-repeat,
+    linear-gradient(180deg, rgba(84, 97, 109, 0.18) 0%, rgba(84, 97, 109, 0) 26%),
+    radial-gradient(circle at top right, rgba(215, 25, 70, 0.18), transparent 30%),
+    linear-gradient(160deg, #6b7682 0%, #54616d 42%, #394750 100%);
+  color: #ffffff;
+  font-size: clamp(2.8rem, 4.3vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#kc-content-wrapper::after {
+  content: "Strukturiere, importiere und analysiere deine Fahrzeugdaten in einer klaren, sicheren Umgebung.";
+  position: absolute;
+  left: 2.6rem;
+  top: 31.2rem;
+  width: min(24rem, calc(100% - 5.2rem));
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.65;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#kc-form-card,
+.card-pf,
+.pf-v5-c-login__main {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.card-pf,
+.pf-v5-c-login__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 2.4rem 3.2rem 3.2rem;
+  border-radius: var(--canlytics-radius-panel);
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.94), rgba(255, 255, 255, 1));
+}
+
+#kc-form-wrapper {
+  width: 100%;
+  max-width: 100%;
+  padding-top: 0.1rem;
+}
+
+#kc-form-wrapper,
+#kc-form-wrapper form,
+.login-pf-page .card-pf,
+.login-pf-page .pf-v5-c-login__main {
+  position: relative;
+}
+
+#kc-form-wrapper::before {
+  content: "Willkommen zur Anmeldung";
+  display: block;
+  margin-bottom: 0.7rem;
+  color: var(--canlytics-text);
+  font-size: clamp(2.35rem, 2.8vw, 3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+#kc-form-wrapper::after {
+  content: "Nutze dein Konto, um auf Import, Auswahl und Visualisierung deiner CAN-Daten zuzugreifen.";
+  display: block;
+  max-width: 32rem;
+  margin-bottom: 2.2rem;
+  color: var(--canlytics-text-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+#kc-form-options,
+#kc-social-providers,
+#kc-info {
+  margin-top: 1.35rem;
+}
+
+.form-group,
+.pf-v5-c-form__group,
+.kcFormGroupClass {
+  margin-bottom: 1.35rem;
+}
+
+label,
+.control-label,
+.pf-v5-c-form__label-text {
+  display: block;
+  margin-bottom: 0.62rem;
+  color: var(--canlytics-surface);
+  font-size: 0.93rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea,
+.pf-v5-c-form-control {
+  width: 100%;
+  min-height: 3.55rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--canlytics-border);
+  border-radius: var(--canlytics-radius-field);
+  background: var(--canlytics-panel);
+  background-image: none;
+  color: var(--canlytics-text);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #98a2b3;
+}
+
+input[aria-invalid="true"],
+.pf-v5-c-form-control[aria-invalid="true"],
+.pf-m-error .pf-v5-c-form-control,
+.pf-m-error input {
+  background-image: none;
+  border-color: rgba(215, 25, 70, 0.42);
+}
+
+.pf-v5-c-form-control::-ms-reveal,
+.pf-v5-c-form-control::-ms-clear {
+  display: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.pf-v5-c-form-control:focus {
+  border-color: rgba(215, 25, 70, 0.58);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(215, 25, 70, 0.13);
+  outline: none;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--canlytics-accent);
+}
+
+.pf-v5-c-input-group,
+.pf-v5-c-input-group__item,
+.input-group {
+  position: relative;
+}
+
+.pf-v5-c-input-group,
+.input-group {
+  display: block !important;
+  width: 100%;
+}
+
+.pf-v5-c-input-group .pf-v5-c-form-control {
+  width: 100%;
+  padding-right: 3.95rem;
+  border-radius: var(--canlytics-radius-field);
+}
+
+.pf-v5-c-input-group__item {
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin: 0;
+  transform: translateY(-50%);
+  z-index: 4;
+}
+
+.pf-v5-c-input-group__item button,
+.pf-v5-c-input-group button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  min-width: 2.8rem;
+  height: 2.8rem;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 999px;
+  background: rgba(69, 85, 97, 0.08) !important;
+  box-shadow: none !important;
+  color: var(--canlytics-surface);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.pf-v5-c-input-group__item:last-child,
+.pf-v5-c-input-group > button:last-child {
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  transform: translateY(-50%);
+}
+
+.pf-v5-c-input-group__item button:hover,
+.pf-v5-c-input-group button:hover {
+  background: rgba(69, 85, 97, 0.14) !important;
+  color: var(--canlytics-surface-strong);
+  transform: scale(1.03);
+}
+
+.pf-v5-c-input-group__item button i,
+.pf-v5-c-input-group button i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+#kc-login,
+input[type="submit"],
+button[type="submit"],
+.pf-v5-c-button.pf-m-primary {
+  width: 100%;
+  min-height: 3.65rem;
+  margin-top: 0.45rem;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--canlytics-accent), #bf163f);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 18px 34px rgba(215, 25, 70, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+#kc-login:hover,
+input[type="submit"]:hover,
+button[type="submit"]:hover,
+.pf-v5-c-button.pf-m-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 40px rgba(190, 22, 64, 0.26);
+  filter: saturate(1.04);
+}
+
+a {
+  color: var(--canlytics-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--canlytics-accent-hover);
+  text-decoration: underline;
+}
+
+.alert,
+.pf-v5-c-alert {
+  margin: 0 0 1rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid rgba(215, 25, 70, 0.16);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(215, 25, 70, 0.08), rgba(215, 25, 70, 0.05));
+  color: #8d1635;
+  box-shadow: none;
+}
+
+.alert-error,
+.pf-m-danger.pf-v5-c-alert,
+.pf-v5-c-alert.pf-m-danger {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+  padding: 0.95rem 1rem;
+  border-color: rgba(215, 25, 70, 0.2);
+  border-left: 4px solid var(--canlytics-accent);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(215, 25, 70, 0.1), rgba(215, 25, 70, 0.05));
+}
+
+.alert-error .pficon,
+.alert-error .kc-feedback-text::before,
+.pf-v5-c-alert__icon,
+.pf-v5-c-helper-text__item-icon,
+.pf-v5-c-form__helper-text-icon,
+.pf-v5-c-helper-text__item::before,
+#input-error + .pf-v5-c-helper-text__item-icon,
+.form-group .fa-exclamation-circle,
+.form-group .pficon-error-circle-o {
+  display: none !important;
+}
+
+.alert-error .kc-feedback-text,
+.pf-v5-c-alert__title,
+.pf-v5-c-alert__description,
+.pf-v5-c-alert__description p {
+  margin: 0;
+  color: #8d1635;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.instruction,
+#input-error,
+.pf-v5-c-helper-text,
+.pf-v5-c-helper-text__item-text {
+  color: var(--canlytics-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+#input-error,
+.pf-v5-c-form__helper-text,
+.pf-v5-c-helper-text[aria-live="polite"],
+.pf-v5-c-helper-text[aria-live="assertive"] {
+  display: none;
+}
+
+#kc-registration,
+#kc-info-wrapper {
+  padding: 1rem 1.1rem 0;
+  border-top: 1px solid rgba(69, 85, 97, 0.08);
+}
+
+#kc-social-providers ul {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+#kc-social-providers a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.15rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--canlytics-border);
+  border-radius: 14px;
+  background: var(--canlytics-panel);
+  color: var(--canlytics-surface);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+#kc-social-providers a:hover {
+  background: #f8fafc;
+  border-color: var(--canlytics-border-strong);
+  text-decoration: none;
+}
+
+@media (max-width: 980px) {
+  .login-pf-page {
+    padding: 1rem;
+  }
+
+  #kc-content {
+    min-height: auto;
+  }
+
+  #kc-content-wrapper {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 0.95rem;
+    gap: 0.95rem;
+  }
+
+  #kc-content-wrapper::before {
+    min-height: 250px;
+    padding: 10rem 1.7rem 2rem;
+    background:
+      url("../img/edag-logo-white.png") center 1.8rem / 9.35rem auto no-repeat,
+      linear-gradient(180deg, rgba(84, 97, 109, 0.18) 0%, rgba(84, 97, 109, 0) 26%),
+      radial-gradient(circle at top right, rgba(215, 25, 70, 0.18), transparent 30%),
+      linear-gradient(160deg, #6b7682 0%, #54616d 42%, #394750 100%);
+    font-size: clamp(2.2rem, 5vw, 3.1rem);
+    line-height: 0.96;
+  }
+
+  .card-pf,
+  .pf-v5-c-login__main {
+    padding: 1.8rem 1.6rem 1.7rem;
+  }
+
+  #kc-content-wrapper::after {
+    left: 1.7rem;
+    top: 15.8rem;
+    width: min(24rem, calc(100% - 3.4rem));
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-pf-page {
+    padding: 0.6rem;
+  }
+
+  #kc-content-wrapper {
+    border-radius: 24px;
+    padding: 0.7rem;
+  }
+
+  #kc-content-wrapper::before {
+    min-height: 215px;
+    padding: 8.1rem 1.3rem 1.4rem;
+    border-radius: 18px;
+    content: "CANlytics\A Datenanalyse-Plattform";
+    background:
+      url("../img/edag-logo-white.png") center 1.2rem / 7.7rem auto no-repeat,
+      linear-gradient(180deg, rgba(84, 97, 109, 0.18) 0%, rgba(84, 97, 109, 0) 26%),
+      radial-gradient(circle at top right, rgba(215, 25, 70, 0.18), transparent 30%),
+      linear-gradient(160deg, #6b7682 0%, #54616d 42%, #394750 100%);
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+
+  #kc-content-wrapper::after {
+    left: 1.3rem;
+    top: 10.9rem;
+    width: calc(100% - 2.6rem);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .card-pf,
+  .pf-v5-c-login__main {
+    padding: 1.55rem 1.2rem 1.35rem;
+    border-radius: 18px;
+  }
+
+  #kc-form-wrapper::before {
+    font-size: 2rem;
+  }
+
+  #kc-form-wrapper::after {
+    margin-bottom: 1.7rem;
+    font-size: 0.95rem;
+  }
+}

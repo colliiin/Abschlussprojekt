@@ -1,0 +1,99 @@
+# --------------------------------------------------
+# OS / Editor
+# --------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+.vscode/
+.idea/
+*.code-workspace
+
+# --------------------------------------------------
+# Logs
+# --------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# --------------------------------------------------
+# Environment / local config
+# --------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.local
+
+# --------------------------------------------------
+# Python
+# --------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.pyre/
+.tox/
+.nox/
+
+.coverage
+.coverage.*
+htmlcov/
+
+.venv/
+venv/
+env/
+ENV/
+
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# --------------------------------------------------
+# Node / frontend
+# --------------------------------------------------
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# --------------------------------------------------
+# Project-specific frontend artifacts
+# --------------------------------------------------
+CANlytics/node_modules/
+CANlytics/dist/
+CANlytics/build/
+CANlytics/coverage/
+CANlytics/.vite/
+CANlytics/.cache/
+CANlytics/*.tsbuildinfo
+
+# --------------------------------------------------
+# Backend test / cache artifacts
+# --------------------------------------------------
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/htmlcov/
+backend/.coverage
+backend/.coverage.*
+
+# --------------------------------------------------
+# Archives / temporary files
+# --------------------------------------------------
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
